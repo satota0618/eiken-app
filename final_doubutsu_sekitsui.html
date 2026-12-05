@@ -218,6 +218,21 @@ body::before{
   .qtext{ font-size:15.5px; }
 }
 </style>
+
+<style>
+.table-btn{ display:flex; align-items:center; gap:10px; padding:14px 16px; border:1.5px solid var(--akapen); border-radius:9px; background:#fff; cursor:pointer; margin-bottom:14px; font-family:'Shippori Mincho',serif; font-weight:800; font-size:16px; color:var(--akapen-dark); }
+.table-btn:hover{ box-shadow:0 8px 18px rgba(184,38,46,0.15); }
+.sum-wrap{ overflow-x:auto; margin:10px -14px 14px -22px; }
+table.sum{ border-collapse:collapse; width:100%; font-size:11px; background:#fff; table-layout:fixed; }
+table.sum th, table.sum td{ border:1px solid var(--rule); padding:5px 2px; text-align:center; line-height:1.45; word-break:break-all; }
+table.sum th{ background:#dfe9f2; font-family:'Shippori Mincho',serif; }
+table.sum td.rh{ background:#f6efc9; font-weight:700; width:15%; }
+table.sum .red{ color:var(--akapen); font-weight:700; }
+.sum-note{ font-size:12px; color:var(--ink-soft); line-height:1.7; }
+.sum-h{ font-family:'Shippori Mincho',serif; font-weight:800; font-size:15px; color:var(--akapen-dark); margin:16px 0 6px; }
+.sum-list{ font-size:14px; line-height:1.9; padding-left:18px; margin:0; }
+.back-btn{ margin-top:16px; padding:12px 16px; border:1.5px solid var(--ink); border-radius:9px; background:#fff; cursor:pointer; font-family:'Zen Kaku Gothic New',sans-serif; font-weight:700; font-size:14px; color:var(--ink); }
+</style>
 </head>
 <body>
 
@@ -676,6 +691,28 @@ async function loadDeckSummary(key){
   }catch(e){ return null; }
 }
 
+
+function showSummary(){
+  const sheet = document.getElementById('sheet');
+  document.getElementById('lapTicket').innerHTML = '';
+  sheet.className = 'picker-sheet';
+  sheet.innerHTML = `
+    <div class="picker-title">ファイナル 動物総合 せきつい動物の分類（表）</div>
+    <div class="picker-sub">ファイナル No.40 動物総合 p.196「11 せきつい動物の分類」の表を、そのまま打ち直したものです。</div>
+    <div class="sum-wrap"><table class="sum">
+      <tr><th></th><th>魚類</th><th>両生類</th><th>は虫類</th><th>鳥類</th><th>ほ乳類</th></tr>
+      <tr><td class="rh">① 呼吸方法</td><td>えら呼吸</td><td>親は肺呼吸、子はえら呼吸</td><td colspan="3">肺呼吸</td></tr>
+      <tr><td class="rh">② 体温</td><td colspan="3">変温動物<br>（周囲の温度の変化に合わせて体温が変化する）</td><td colspan="2">恒温動物<br>（周囲の温度が変化しても体温はある一定の範囲にある）</td></tr>
+      <tr><td class="rh">③ 受精方法</td><td colspan="2">体外受精</td><td colspan="3">体内受精</td></tr>
+      <tr><td class="rh">④ うまれ方</td><td colspan="4">卵生</td><td>胎生</td></tr>
+      <tr><td class="rh">⑤ 卵の表面</td><td>うすい膜</td><td>寒天質のものでつつまれている</td><td>やわらかい殻</td><td>かたい殻</td><td>（なし）</td></tr>
+      <tr><td class="rh">⑥ 体表</td><td>うろこ</td><td>粘膜</td><td>うろこ・こうら</td><td>羽毛</td><td>体毛</td></tr>
+      <tr><td class="rh">⑦ 心臓の形</td><td>1心房<br>1心室</td><td>2心房<br>1心室</td><td>不完全な<br>2心房<br>2心室</td><td>完全な<br>2心房<br>2心室</td><td>完全な<br>2心房<br>2心室</td></tr>
+    </table></div>
+    <button class="back-btn" onclick="renderPicker()">← 回の一覧へ</button>
+  `;
+}
+
 async function renderPicker(){
   document.getElementById('lapTicket').innerHTML = '';
   const sheet = document.getElementById('sheet');
@@ -683,6 +720,7 @@ async function renderPicker(){
   sheet.innerHTML = `
     <div class="picker-title">ファイナル 動物総合 せきつい動物 一問一答</div>
     <div class="picker-sub">やる回を選んでください。まちがえた問題はその周のうちに出し直され、3周やりきると正解率の伸びが見られます。</div>
+    <div class="table-btn" onclick="showSummary()">📋 表を見る（ファイナル p.196）</div>
     <div id="deckList"></div>
   `;
   const list = document.getElementById('deckList');
