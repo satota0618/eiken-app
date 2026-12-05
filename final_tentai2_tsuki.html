@@ -1017,10 +1017,12 @@ function nextText(info){
 function deck(){ return DECKS[currentDeckKey]; }
 function TOTAL(){ return deck().questions.length; }
 function freshRoundQueue(){ return deck().questions.map(q=>q.id); }
+function ROUNDTOTAL(){ return (state && state.roundIds) ? state.roundIds.length : TOTAL(); }
 
 function defaultState(){
   return {
     round: 1,
+    roundIds: freshRoundQueue(),
     queue: freshRoundQueue(),
     seenFirstTry: {},
     firstTryCorrectCount: 0,
@@ -1073,7 +1075,7 @@ async function renderPicker(){
   sheet.className = 'picker-sheet';
   sheet.innerHTML = `
     <div class="picker-title">ファイナル 天体Ⅱ（No.27）月 一問一答</div>
-    <div class="picker-sub">やる回を選んでください。まちがえた問題はその周のうちに出し直され、3周やりきると正解率の伸びが見られます。</div>
+    <div class="picker-sub">やる回を選んでください。1周目はぜんぶ、2周目・3周目は「1回目でまちがえた問題だけ」が出ます。まちがえた問題はその周のうちに出し直されます。</div>
     <div class="sum-note" style="margin-bottom:12px;padding:10px 12px;border:1.5px dashed var(--akapen);border-radius:9px;background:#fff;font-size:13px;line-height:1.7;color:var(--ink)">📖 <b>先にテキスト（ファイナル No.27 天体Ⅱ）を読むか、テキストを見ながらやってね。</b><br>各回のページは下に書いてあるよ。<b>④と⑨は図が要る</b>から、テキストの図を見ながら。</div>
     <div class="table-btn" onclick="showSummary()">📋 南中時刻のまとめ表を見る</div>
     <div id="deckList"></div>
@@ -1084,8 +1086,8 @@ async function renderPicker(){
     const st = await loadDeckSummary(key);
     let meta = "まだ未着手";
     if(st){
-      if(st.finished && st.round > TOTAL_LAPS) meta = "3周コンプリート済み";
-      else meta = `${st.round}周目 ・ ${Object.keys(st.seenFirstTry).length}/${d.questions.length}問クリア中`;
+      if(st.finished && st.round > TOTAL_LAPS) meta = "コンプリート済み";
+      else meta = `${st.round}周目 ・ ${Object.keys(st.seenFirstTry).length}/${st.roundIds?st.roundIds.length:d.questions.length}問クリア中`;
     }
     const nx = nextText(nextInfo(await loadSched(key)));
     if(nx) meta += ' ・ ' + nx;
@@ -1100,7 +1102,16 @@ async function renderPicker(){
       </div>
       <div class="deck-arrow">→</div>
     `;
-    list.appendChild(card);
+    const rb = document.createElement('button');
+    rb.className = 'reset-link';
+    rb.style.cssText = 'margin:2px 0 0 54px;display:block';
+    rb.textContent = '全問を1からやり直す';
+    rb.onclick = (ev) => { ev.stopPropagation(); resetDeckFromPicker(key); };
+    const wrapEl = document.createElement('div');
+    wrapEl.style.marginBottom = '12px';
+    card.style.marginBottom = '2px';
+    wrapEl.appendChild(card); wrapEl.appendChild(rb);
+    list.appendChild(wrapEl);
   }
 }
 
@@ -1113,6 +1124,7 @@ async function enterDeck(key){
   }catch(e){
     state = defaultState();
   }
+  if(!state.roundIds){ state.roundIds = freshRoundQueue(); }
   if(!state.currentId && state.queue.length){ state.currentId = state.queue[0]; }
   render();
 }
@@ -1150,7 +1162,7 @@ function render(){
   const qid = state.currentId || state.queue[0];
   const item = getQuestion(qid);
   const doneCount = uniqueSeenCount();
-  const total = TOTAL();
+  const total = ROUNDTOTAL();
 
   sheet.innerHTML = `
     <div class="head-row">
@@ -1244,28 +1256,31 @@ function sealSVG(label){
 }
 
 function renderRoundComplete(sheet){
-  const total = TOTAL();
+  const total = ROUNDTOTAL();
+  const missedN = Object.values(state.seenFirstTry).filter(v=>v===false).length;
   const accuracy = Math.round((state.firstTryCorrectCount / total) * 100);
   sheet.innerHTML = `
     <div class="round-complete">
       <div class="seal">${sealSVG(state.round)}</div>
       <div class="rc-title">${state.round}周目、クリア！</div>
       <div class="rc-sub">1回目で正解できたのは ${state.firstTryCorrectCount} / ${total} 問（${accuracy}%）でした。<br>まちがえた問題は、この周の中で正解するまで出題されました。</div>
-      <button class="btn-next" onclick="nextRound()">${state.round < TOTAL_LAPS ? (state.round+1)+'周目へ進む' : '結果を見る'}</button>
+      <button class="btn-next" onclick="nextRound()">${(state.round < TOTAL_LAPS && missedN>0) ? (state.round+1)+'周目へ進む（1回目でまちがえた'+missedN+'問だけ）' : '結果を見る'}</button>
     </div>
   `;
 }
 
 async function nextRound(){
-  const total = TOTAL();
-  state.roundHistory.push({round: state.round, accuracy: Math.round((state.firstTryCorrectCount/total)*100)});
-  if(state.round >= TOTAL_LAPS){
+  const total = ROUNDTOTAL();
+  const missed = state.roundIds.filter(id => state.seenFirstTry[id] === false);
+  state.roundHistory.push({round: state.round, accuracy: Math.round((state.firstTryCorrectCount/total)*100), total: total});
+  if(state.round >= TOTAL_LAPS || missed.length === 0){
     state.finished = true;
     state.round = TOTAL_LAPS + 1;
     state.sched = await recordSitting();
   }else{
     state.round += 1;
-    state.queue = freshRoundQueue();
+    state.roundIds = missed.slice();
+    state.queue = missed.slice();
     state.seenFirstTry = {};
     state.firstTryCorrectCount = 0;
     state.currentId = state.queue[0];
@@ -1278,7 +1293,7 @@ async function nextRound(){
 function renderFinal(sheet){
   const bars = state.roundHistory.map(r=>`
     <div class="stat-row">
-      <span class="label">${r.round}周目</span>
+      <span class="label">${r.round}周目（${r.total||TOTAL()}問）</span>
       <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${r.accuracy}%"></div></div>
       <span class="pct">${r.accuracy}%</span>
     </div>
@@ -1286,8 +1301,8 @@ function renderFinal(sheet){
   sheet.innerHTML = `
     <div class="final-complete">
       <div class="seal">${sealSVG('合格')}</div>
-      <div class="rc-title">3周、コンプリート！</div>
-      <div class="rc-sub">「${deck().title}」を3周やりきりました。回を重ねるごとの正解率と、次にやる日はこちら。</div>
+      <div class="rc-title">${state.roundHistory.length}周、コンプリート！</div>
+      <div class="rc-sub">「${deck().title}」を${state.roundHistory.length}周でやりきりました（2周目からは、まちがえた問題だけ）。周ごとの正解率と、次にやる日はこちら。</div>
       <div class="stat-bars">${bars}</div>
       ${schedHTML(state.sched||[])}
       <div class="footer-row" style="justify-content:center; gap:14px;">
@@ -1303,6 +1318,17 @@ async function resetCurrentDeck(){
   state.currentId = state.queue[0];
   await saveState();
   render();
+}
+
+async function resetDeckFromPicker(key){
+  if(!confirm('「'+DECKS[key].title+'」を、ぜんぶ1からやり直しますか？\n今までの記録（周・次にやる日）は消えます。')) return;
+  currentDeckKey = key;
+  state = defaultState();
+  state.currentId = state.queue[0];
+  await saveState();
+  try{ await store.set(schedKey(key), JSON.stringify({dates:[]})); }catch(e){}
+  currentDeckKey = null; state = null;
+  renderPicker();
 }
 
 function backToPicker(){
