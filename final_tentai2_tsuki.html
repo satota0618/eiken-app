@@ -245,7 +245,7 @@ table.sum .red{ color:var(--akapen); font-weight:700; }
 const DECKS = {
  "1": {
   "no": "①",
-  "title": "月のようす（11問）",
+  "title": "月のようす【テキスト p.35】（11問）",
   "storageKey": "tenmon2-1-v1",
   "questions": [
    {
@@ -318,7 +318,7 @@ const DECKS = {
  },
  "2": {
   "no": "②",
-  "title": "月の動きと周期（16問）",
+  "title": "月の動きと周期【テキスト p.35】（16問）",
   "storageKey": "tenmon2-2-v1",
   "questions": [
    {
@@ -421,7 +421,7 @@ const DECKS = {
  },
  "3": {
   "no": "③",
-  "title": "地球上の方位と時刻（8問）",
+  "title": "地球上の方位と時刻【テキスト p.36】（8問）",
   "storageKey": "tenmon2-3-v1",
   "questions": [
    {
@@ -476,7 +476,7 @@ const DECKS = {
  },
  "4": {
   "no": "④",
-  "title": "満ち欠けと南中時刻・例1〜4・例題（24問）",
+  "title": "満ち欠けと南中時刻・例1〜4・例題【テキスト p.36〜38／図あり】（24問）",
   "storageKey": "tenmon2-4-v1",
   "questions": [
    {
@@ -627,7 +627,7 @@ const DECKS = {
  },
  "5": {
   "no": "⑤",
-  "title": "月面上・その他（7問）",
+  "title": "月面上・その他【テキスト p.38〜39】（7問）",
   "storageKey": "tenmon2-5-v1",
   "questions": [
    {
@@ -676,7 +676,7 @@ const DECKS = {
  },
  "6": {
   "no": "⑥",
-  "title": "日食（13問）",
+  "title": "日食【テキスト p.39〜40】（13問）",
   "storageKey": "tenmon2-6-v1",
   "questions": [
    {
@@ -761,7 +761,7 @@ const DECKS = {
  },
  "7": {
   "no": "⑦",
-  "title": "月食（14問）",
+  "title": "月食【テキスト p.40〜41】（14問）",
   "storageKey": "tenmon2-7-v1",
   "questions": [
    {
@@ -852,7 +852,7 @@ const DECKS = {
  },
  "8": {
   "no": "⑧",
-  "title": "日食と月食のくらべ（8問）",
+  "title": "日食と月食のくらべ【テキスト p.39〜41】（8問）",
   "storageKey": "tenmon2-8-v1",
   "questions": [
    {
@@ -907,7 +907,7 @@ const DECKS = {
  },
  "9": {
   "no": "⑨",
-  "title": "発展学習（季節と南中高度）（8問）",
+  "title": "発展学習（季節と南中高度）【テキスト p.42〜43／図あり】（8問）",
   "storageKey": "tenmon2-9-v1",
   "questions": [
    {
@@ -1074,6 +1074,7 @@ async function renderPicker(){
   sheet.innerHTML = `
     <div class="picker-title">ファイナル 天体Ⅱ（No.27）月 一問一答</div>
     <div class="picker-sub">やる回を選んでください。まちがえた問題はその周のうちに出し直され、3周やりきると正解率の伸びが見られます。</div>
+    <div class="sum-note" style="margin-bottom:12px;padding:10px 12px;border:1.5px dashed var(--akapen);border-radius:9px;background:#fff;font-size:13px;line-height:1.7;color:var(--ink)">📖 <b>先にテキスト（ファイナル No.27 天体Ⅱ）を読むか、テキストを見ながらやってね。</b><br>各回のページは下に書いてあるよ。<b>④と⑨は図が要る</b>から、テキストの図を見ながら。</div>
     <div class="table-btn" onclick="showSummary()">📋 南中時刻のまとめ表を見る</div>
     <div id="deckList"></div>
   `;
