@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外来語と意味 p.93〜95・p.150〜151</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6ef;color:#2b2622;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:24px;margin:8px 0 2px}
+.sub{color:#6b5f55;font-size:14px;margin:0 0 14px}
+.card{background:#fff;border:1px solid #e6dccd;border-radius:14px;padding:14px 16px;margin:12px 0}
+.card h2{font-size:15px;margin:0 0 6px;color:#8a4a22}
+.card p{margin:4px 0;font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{flex:1 1 140px;border:2px solid #d9c9b3;background:#fff;border-radius:12px;padding:10px 8px;font-size:15px;text-align:center;cursor:pointer;color:#2b2622}
+.chip.on{border-color:#b4532a;background:#fff1e6;font-weight:700}
+button{font-family:inherit}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:700;margin:10px 0;cursor:pointer;background:#b4532a;color:#fff}
+.btn.sub2{background:#fff;color:#b4532a;border:2px solid #b4532a}
+.btn.plain{background:#efe6d8;color:#3b332c}
+.link{background:none;border:0;color:#6b5f55;text-decoration:underline;font-size:14px;padding:8px 0;cursor:pointer}
+.bar{height:10px;background:#eadfce;border-radius:6px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:#b4532a;width:0}
+.hd{display:flex;justify-content:space-between;font-size:14px;color:#6b5f55}
+.qbox{background:#fff;border:1px solid #e6dccd;border-radius:16px;padding:20px 16px;text-align:center;margin-bottom:12px}
+.q-label{font-size:14px;color:#6b5f55}
+.q-word{font-size:34px;font-weight:700;margin-top:6px;word-break:keep-all}
+.q-word.meaning{font-size:24px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d9c9b3;border-radius:12px;padding:14px;margin:8px 0;font-size:18px;cursor:pointer;color:#2b2622}
+.opt.ok{border-color:#2e7d32;background:#e8f5e9;font-weight:700}
+.opt.ng{border-color:#c62828;background:#ffebee}
+.opt:disabled{cursor:default;opacity:1}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.fb.ok{background:#e8f5e9;border:1px solid #a5d6a7}
+.fb.ng{background:#ffebee;border:1px solid #ef9a9a}
+.fb b.big{font-size:20px}
+.src{color:#6b5f55;font-size:13px;margin-top:4px}
+.big-num{font-size:40px;font-weight:800;color:#b4532a;text-align:center;margin:4px 0}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+th,td{border:1px solid #e6dccd;padding:8px 5px;text-align:left;vertical-align:top}
+th{background:#f3e9da;font-size:13px}
+td.word{font-size:13px;letter-spacing:-.5px;word-break:keep-all}
+td.no{width:30px;text-align:right;color:#6b5f55}
+td.pg{white-space:nowrap;font-size:13px}
+ruby rt{font-size:.5em}
+.wl{margin:6px 0 0;padding-left:20px;font-size:15px}
+.nextday{font-size:22px;font-weight:800;text-align:center;margin:6px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// [外来語, 意味({漢字|よみ} はテキストに印刷されているふりがな), 出典ページ]
+// 出典: ①p.150〜151「4 覚えておきたい外来語と意味」②p.93〜95「語句の意味▼外来語」（どちらも写真で確認）
+const DATA = [
+["アドバイス","助言・{忠言|ちゅうげん}",150],
+["アマチュア","{素人|しろうと}・愛好者",150],
+["アンバランス","不{釣|つ}り合い・不{均衡|きんこう}",150],
+["イベント","できごと・{催|もよお}し",150],
+["イメージ","{心象|しんしょう}・{映像|えいぞう}",150],
+["インフォメーション","{情報|じょうほう}・案内所",150],
+["エキサイト","{興奮|こうふん}すること",150],
+["エレクトロニクス","電子工学",150],
+["オートマチック","自動的",150],
+["オリジナル","{独創|どくそう}的・原物・原典",150],
+["クレーム","{異議|いぎ}を{唱|とな}えること",150],
+["グローバル","地球的",150],
+["コミュニケーション","{感情|かんじょう}・思考などの伝達",150],
+["コントラスト","対照・対比",150],
+["サイエンス","科学・学問",150],
+["ジレンマ","板ばさみ",150],
+["シンボル","{象徴|しょうちょう}・表象",150],
+["スケジュール","{日程|にってい}表・予定表",150],
+["スペシャリスト","{専門|せんもん}家",150],
+["ストレス","{精神|せいしん}的{緊張|きんちょう}",150],
+["スペース","空間・{宇宙|うちゅう}・{余白|よはく}",150],
+["スローガン","標語",150],
+["センチメンタル","{感傷|かんしょう}的",150],
+["テクノロジー","科学技術",150],
+["デモクラシー","民主{主義|しゅぎ}",151],
+["トラブル","いざこざ",151],
+["ハーモニー","調和・{融和|ゆうわ}",151],
+["パーソナル","個人に関する",151],
+["ハンディキャップ","不利な{条件|じょうけん}",151],
+["ビジネス","{事務|じむ}・実務",151],
+["ファッション","流行・はやり",151],
+["プライバシー","個人の{秘密|ひみつ}",151],
+["プロセス","{過程|かてい}・手順",151],
+["ボランティア","{奉仕|ほうし}者・{志願|しがん}者",151],
+["ミーティング","会合・集会",151],
+["メッセージ","伝言",151],
+["モダン","{現代|げんだい}的・近代的",151],
+["ユニーク","{唯一|ゆいいつ}・{独特|どくとく}・独自",151],
+["リアリティー","現実・{実在|じつざい}",151],
+["リミット","{限度|げんど}・限界・極限",151],
+["レジャー","{余暇|よか}",151],
+["レポート","報告・報道・報告書",151],
+// ---- 2つ目のテキスト「語句の意味▼外来語」p.93〜95（p.150〜151と同じ語は省いてある）
+["アイデア","すばらしい思いつき。着想。発想。",93,"B"],
+["アップデート","{情報|じょうほう}や{機器|きき}の{状態|じょうたい}を{最新|さいしん}のものにすること。",93,"B"],
+["アピール","{主張|しゅちょう}すること。うったえること。",93,"B"],
+["インパクト","{衝撃|しょうげき}。強い{印象|いんしょう}や{影響|えいきょう}。",93,"B"],
+["エネルギー","{活動|かつどう}の{源|みなもと}となるもの。元気。",94,"B"],
+["エピソード","物語にはさみこむ小話。ある人や物事に{関|かん}する{興味|きょうみ}深い話。",94,"B"],
+["オプション","自由に{選|えら}ぶことができるもの。{選択肢|せんたくし}。",94,"B"],
+["カリスマ","人をひきつける{才能|さいのう}。また、それをもつ人。",94,"B"],
+["カルチャー","文化。{教養|きょうよう}。",94,"B"],
+["キャラクター","{性格|せいかく}。{人格|じんかく}。{映画|えいが}などの登場人物、または、その役がら。",94,"B"],
+["キャリア","{経験|けいけん}。{経歴|けいれき}。",94,"B"],
+["クオリティー","{品質|ひんしつ}。{質|しつ}。",94,"B"],
+["コスト","{費用|ひよう}。{値段|ねだん}。",94,"B"],
+["コラボレーション","物事にともに取り組むこと。",94,"B"],
+["コントロール","物事を思うままに動かすこと。",94,"B"],
+["シェア","商品が市場に{占|し}める売り上げの{割合|わりあい}。",94,"B"],
+["ジェネレーション","世代。",94,"B"],
+["システム","{体系|たいけい}。{体制|たいせい}。{組織|そしき}。やり方。",94,"B"],
+["ジャーナリズム","新聞や{雑誌|ざっし}、放送などの{報道|ほうどう}活動。また、その{機関|きかん}。",94,"B"],
+["スタンダード","{標準|ひょうじゅん}。{基準|きじゅん}。",94,"B"],
+["センス","{微妙|びみょう}なちがいなどがわかる心の{働|はたら}き。",94,"B"],
+["ソーシャル","社会の。{社会的|しゃかいてき}な。",94,"B"],
+["ダイナミック","{活動的|かつどうてき}で力強く{迫力|はくりょく}のある様子。",94,"B"],
+["タイミング","物事をするのにちょうどよい{時機|じき}。",94,"B"],
+["ダイレクト","{直接|ちょくせつ}の。{直接的|ちょくせつてき}な。",94,"B"],
+["チームワーク","チームの{共同|きょうどう}作業。{団結|だんけつ}してとる行動。",94,"B"],
+["ディスカッション","話し合い。{討論|とうろん}。",94,"B"],
+["データ","物事のもととなる{資料|しりょう}。コンピュータで使う文字や{画像|がぞう}。",94,"B"],
+["テーマ","話題。主題。",94,"B"],
+["デジタル","{情報|じょうほう}を数字で{示|しめ}す方式。",94,"B"],
+["デリケート","{感情|かんじょう}が細かい。びみょうな。",94,"B"],
+["ニーズ","{要求|ようきゅう}。{求|もと}め。",94,"B"],
+["ニュアンス","びみょうな意味合いや味わい。",94,"B"],
+["ネガティブ","{消極的|しょうきょくてき}な。{否定的|ひていてき}な。",94,"B"],
+["ネットワーク","{通信|つうしん}や放送などの{情報|じょうほう}の{伝送|でんそう}を行う{設備|せつび}。",94,"B"],
+["ノウハウ","{専門的|せんもんてき}なやり方や{技術|ぎじゅつ}の{知識|ちしき}。",94,"B"],
+["パイオニア","先だって物事をする人。",94,"B"],
+["ハイテク","高度な科学{技術|ぎじゅつ}。",94,"B"],
+["パニック","{人々|ひとびと}の{混乱|こんらん}（{状態|じょうたい}）。",94,"B"],
+["パフォーマンス","行動。人前で行う{演技|えんぎ}や{演奏|えんそう}。{性能|せいのう}。",94,"B"],
+["バロメーター","物事の{状態|じょうたい}を知る目安となるもの。",94,"B"],
+["ビジョン","{未来|みらい}に対する{構想|こうそう}。{展望|てんぼう}。",95,"B"],
+["フィクション","{小説|しょうせつ}。作りごと。",95,"B"],
+["プレッシャー","{圧力|あつりょく}。{重圧|じゅうあつ}。{強制力|きょうせいりょく}。",95,"B"],
+["プログラム","予定表。計画表。{順序|じゅんじょ}。",95,"B"],
+["ポイント","大事なところ。{点|てん}。{得点|とくてん}。",95,"B"],
+["ポジティブ","{積極的|せっきょくてき}な。前向きな。",95,"B"],
+["マスコミュニケーション（マスコミ）","新聞やテレビなどで、{情報|じょうほう}をたくさんの人に{伝達|でんたつ}すること。また、その{報道|ほうどう}や{報道機関|ほうどうきかん}。",95,"B"],
+["メカニズム","しくみ。{機械装置|きかいそうち}。",95,"B"],
+["メリット","それをする{価値|かち}。{利点|りてん}。",95,"B"],
+["モチベーション","{意欲|いよく}。{動機|どうき}づけ。",95,"B"],
+["モラル","{道徳|どうとく}。{道徳的規準|どうとくてききじゅん}。",95,"B"],
+["ユーモア","上品なおかしみ。品のよいこっけいさ。",95,"B"],
+["ライフワーク","一生をかけて行う仕事や研究など。",95,"B"],
+["リアル","ありのままの。{現実的|げんじつてき}な。",95,"B"],
+["リーダーシップ","{指導力|しどうりょく}。{指導者|しどうしゃ}としての{地位|ちい}や{任務|にんむ}。",95,"B"],
+["リスク","{危険|きけん}。危険の{可能性|かのうせい}。",95,"B"],
+["リテラシー","読み書き{能力|のうりょく}。ある分野に{関連|かんれん}する{能力|のうりょく}。",95,"B"],
+["ローカル","{地方|ちほう}の。{地方的|ちほうてき}な。",95,"B"],
+// ---- p.151 問題9（帝京大中）の「外来語と同じ意味になる語」から（同じ語は省いてある）
+["プロローグ","{序章|じょしょう}",151,"A","問題9（帝京大中）"],
+["バイオテクノロジー","生命工学",151,"A","問題9（帝京大中）"],
+["レポーター","{報告|ほうこく}者",151,"A","問題9（帝京大中）"]
+];
+const N = DATA.length;
+const SRC = {
+  A:{name:"「4 覚えておきたい外来語と意味」", pages:"p.150〜151（＋p.151 問題9）"},
+  B:{name:"「語句の意味▼外来語」", pages:"p.93〜95"}
+};
+const srcOf = id => DATA[id][3] || "A";
+const IDS = {A:[], B:[]};
+DATA.forEach((d,i)=>IDS[srcOf(i)].push(i));
+const KEY = "gairaigo_p150_151_v1";
+
+// ---- 記録（保存できない場所では、画面を開いている間だけ覚える）
+let mem = null;
+function load(){ try{ const s=localStorage.getItem(KEY); if(s) return JSON.parse(s); }catch(e){} return mem; }
+function save(o){ mem=o; try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+function clearSave(){ mem=null; try{ localStorage.removeItem(KEY); }catch(e){} }
+
+// ---- ユーティリティ
+const $app = document.getElementById("app");
+const rb = s => s.replace(/\{([^|}]+)\|([^}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>");
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+const WD = ["日","月","火","水","木","金","土"];
+const jp = d => (d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+"）";
+function render(html){ $app.innerHTML = html; window.scrollTo(0,0); }
+
+let S = null;           // いまの進行
+let dirPref = (load()||{}).dir || "w2m";
+let rangePref = (load()||{}).range || "AB";
+const rangeIds = () => rangePref==="AB" ? [...IDS.A, ...IDS.B] : IDS[rangePref].slice();
+let confirmReset = false;
+
+// ---- スタート画面
+function showStart(){
+  const rec = load() || {};
+  const fwAll = (rec.firstWrong || []);
+  const inRange = rangeIds();
+  const fw = fwAll.filter(id=>inRange.includes(id));
+  const last = rec.doneAt ? `<p>前回：${jp(new Date(rec.doneAt))}に終了。つぎにやる日は <b>${jp(new Date(rec.nextAt))}</b></p>` : "";
+  const recBox = (rec.firstWrong ? `<div class="card"><h2>前回の記録</h2><p>最初にまちがえた問題：<b>${fwAll.length}問</b></p>${last}</div>` : "");
+  render(`
+    <h1>外来語と意味</h1>
+    <p class="sub">全${N}語</p>
+    <div class="card"><h2>やる前に</h2>
+      <p>先にテキストを読んでからやる ／ テキストを見ながらやる、どちらでもOK。</p>
+      <p>・p.150〜151「4 覚えておきたい外来語と意味」＋p.151 問題9（${IDS.A.length}語）<br>・p.93〜95「語句の意味▼外来語」（${IDS.B.length}語）</p>
+      <p style="font-size:12px;color:#6b5f55">p.93はページ番号が写真になかったので、p.94の前のページとしています。同じ外来語は、先に入れた p.150〜151 の方だけにしています。</p>
+    </div>
+    <div class="card"><h2>どこをやる？</h2>
+      <div class="chips">
+        <button class="chip ${rangePref==="A"?"on":""}" data-range="A">p.150〜151<br>（${IDS.A.length}語）</button>
+        <button class="chip ${rangePref==="B"?"on":""}" data-range="B">p.93〜95<br>（${IDS.B.length}語）</button>
+        <button class="chip ${rangePref==="AB"?"on":""}" data-range="AB">ぜんぶ<br>（${N}語）</button>
+      </div>
+    </div>
+    <div class="card"><h2>どっちで出す？</h2>
+      <div class="chips">
+        <button class="chip ${dirPref==="w2m"?"on":""}" data-dir="w2m">外来語 → 意味</button>
+        <button class="chip ${dirPref==="m2w"?"on":""}" data-dir="m2w">意味 → 外来語</button>
+      </div>
+    </div>
+    ${recBox}
+    <button class="btn" id="goAll">全問ではじめる（${inRange.length}問）</button>
+    ${fw.length ? `<button class="btn sub2" id="goWrong">まちがえた問題だけ（${fw.length}問）</button>` : ""}
+    <button class="btn plain" id="goList">問題一覧を見る</button>
+    <div style="text-align:center">
+      ${confirmReset
+        ? `<p style="font-size:14px">記録を消して、全問を1からやり直す？</p><button class="btn" id="resetYes" style="display:inline-block;width:auto;padding:10px 20px;font-size:16px">はい、1からやり直す</button> <button class="btn plain" id="resetNo" style="display:inline-block;width:auto;padding:10px 20px;font-size:16px">やめる</button>`
+        : `<button class="link" id="resetAsk">時間がたったので 全問を1からやり直す</button>`}
+    </div>
+  `);
+  document.querySelectorAll(".chip[data-dir]").forEach(b=>b.onclick=()=>{ dirPref=b.dataset.dir; const r=load()||{}; r.dir=dirPref; save(r); showStart(); });
+  document.querySelectorAll(".chip[data-range]").forEach(b=>b.onclick=()=>{ rangePref=b.dataset.range; const r=load()||{}; r.range=rangePref; save(r); showStart(); });
+  document.getElementById("goAll").onclick = ()=>begin(rangeIds());
+  const gw = document.getElementById("goWrong"); if(gw) gw.onclick = ()=>begin(fw.slice());
+  document.getElementById("goList").onclick = showList;
+  const ra = document.getElementById("resetAsk"); if(ra) ra.onclick=()=>{ confirmReset=true; showStart(); };
+  const rn = document.getElementById("resetNo"); if(rn) rn.onclick=()=>{ confirmReset=false; showStart(); };
+  const ry = document.getElementById("resetYes"); if(ry) ry.onclick=()=>{ confirmReset=false; clearSave(); begin(rangeIds()); };
+}
+
+// ---- 問題一覧（内容チェック用）
+function showList(){
+  let rows = "", cur = "", no = 0;
+  [...IDS.A, ...IDS.B].forEach(i=>{
+    const d = DATA[i], sc = srcOf(i);
+    if(sc!==cur){ cur=sc; rows += `<tr><th colspan="4">${SRC[sc].name}　${SRC[sc].pages}</th></tr>`; }
+    no++;
+    rows += `<tr><td class="no">${no}</td><td class="word"><b>${d[0]}</b></td><td>${rb(d[1])}</td><td class="pg">p.${d[2]}${d[4] ? "<br><small>"+d[4]+"</small>" : ""}</td></tr>`;
+  });
+  render(`
+    <h1>問題一覧</h1>
+    <p class="sub">テキストと見くらべて、まちがいがないか確認する用</p>
+    <table><thead><tr><th>No.</th><th>問い（外来語）</th><th>答え（意味）</th><th>出典</th></tr></thead><tbody>${rows}</tbody></table>
+    <button class="btn plain" id="back" style="margin-top:16px">もどる</button>
+  `);
+  document.getElementById("back").onclick = showStart;
+}
+
+// ---- クイズ
+function begin(ids){
+  S = { dir:dirPref, queue:shuffle(ids), i:0, round:1, wrong:[], firstWrong:[], right:0, startN:ids.length };
+  showQ();
+}
+function showQ(){
+  const id = S.queue[S.i], d = DATA[id], n = S.queue.length;
+  const others = shuffle(IDS[srcOf(id)].filter(k=>k!==id)).slice(0,3);
+  const opts = shuffle([id, ...others]);
+  const w2m = S.dir==="w2m";
+  render(`
+    <div class="hd"><span>第${S.round}周</span><span>${S.i+1} / ${n}</span></div>
+    <div class="bar"><i style="width:${(S.i/n)*100}%"></i></div>
+    <div class="qbox">
+      ${w2m ? `<div class="q-label">この外来語の意味は？</div><div class="q-word">${d[0]}</div>`
+            : `<div class="q-label">この意味の外来語は？</div><div class="q-word meaning">${rb(d[1])}</div>`}
+    </div>
+    <div id="opts">${opts.map(k=>`<button class="opt" data-k="${k}">${w2m ? rb(DATA[k][1]) : DATA[k][0]}</button>`).join("")}</div>
+    <div id="fb"></div>
+  `);
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b, id));
+}
+function answer(btn, id){
+  const k = +btn.dataset.k, ok = (k===id), d = DATA[id];
+  document.querySelectorAll(".opt").forEach(b=>{
+    b.disabled = true;
+    if(+b.dataset.k===id) b.classList.add("ok");
+  });
+  if(ok){ S.right++; } else { btn.classList.add("ng"); S.wrong.push(id); if(S.round===1) S.firstWrong.push(id); }
+  const multi = (srcOf(id)==="A" && d[1].includes("・")) ? `<div class="src">「・」でつながった意味は、どれも正解。ぜんぶ覚えよう。</div>` : "";
+  const last = (S.i === S.queue.length-1);
+  document.getElementById("fb").innerHTML = `
+    <div class="fb ${ok?"ok":"ng"}">
+      <b class="big">${ok?"○ せいかい！":"× ざんねん"}</b><br>
+      <b>${d[0]}</b> ＝ ${rb(d[1])}
+      <div class="src">出典：テキスト p.${d[2]} ${d[4] || SRC[srcOf(id)].name}</div>
+      ${multi}
+    </div>
+    <button class="btn" id="next">${last?"この周の結果を見る":"つぎへ"}</button>`;
+  document.getElementById("next").onclick = ()=>{ if(last) endRound(); else { S.i++; showQ(); } };
+  document.getElementById("next").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function endRound(){
+  if(S.round===1){
+    const r = load()||{}; r.firstWrong = S.firstWrong.slice(); r.dir = S.dir; save(r);
+  }
+  if(S.wrong.length===0) return showDone();
+  showRound();
+}
+function showRound(){
+  const n = S.queue.length;
+  const list = S.wrong.map(id=>`<li><b>${DATA[id][0]}</b> ＝ ${rb(DATA[id][1])}</li>`).join("");
+  render(`
+    <h1>第${S.round}周 おわり</h1>
+    <div class="big-num">${S.right} / ${n}</div>
+    <div class="card"><h2>まちがえた問題（${S.wrong.length}問）</h2><ul class="wl">${list}</ul></div>
+    <p class="sub">まちがいが0になるまで、まちがえた問題だけをくり返します。</p>
+    <button class="btn" id="again">つぎの周へ（${S.wrong.length}問だけ）</button>
+  `);
+  document.getElementById("again").onclick = ()=>{
+    S.queue = shuffle(S.wrong); S.wrong = []; S.i = 0; S.right = 0; S.round++; showQ();
+  };
+}
+function showDone(){
+  const now = new Date(), next = new Date(now.getTime()); next.setDate(next.getDate()+7);
+  const r = load()||{}; r.doneAt = now.toISOString(); r.nextAt = next.toISOString(); r.dir = S.dir; save(r);
+  const fw = S.firstWrong.length;
+  const title = "外来語と意味（p.150〜151）の復習";
+  const gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)
+    +"&dates="+ymd(next)+"/"+ymd(new Date(next.getFullYear(),next.getMonth(),next.getDate()+1))
+    +"&details="+encodeURIComponent("まちがえた問題だけ、または全問をやる");
+  render(`
+    <h1>まちがい 0！ 🎉</h1>
+    <p class="sub">${S.round}周で全問クリア。最初の周でまちがえたのは ${fw}問でした。</p>
+    <div class="card"><h2>つぎにやる日（7日後）</h2>
+      <div class="nextday">${jp(next)}</div>
+      <p style="font-size:14px;color:#6b5f55">つぎは「まちがえた問題だけ」か「全問」を選べます。</p>
+    </div>
+    <a class="btn" style="text-decoration:none;text-align:center" href="${gcal}" target="_blank" rel="noopener">カレンダーに追加（Googleカレンダー）</a>
+    <button class="btn plain" id="home">はじめにもどる</button>
+  `);
+  document.getElementById("home").onclick = showStart;
+}
+
+showStart();
+</script>
+</body>
+</html>
