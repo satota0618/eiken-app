@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>先生コメントの弱点 復習</title>
+<style>
+body{margin:0;background:#f7f4ee;color:#25313a;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:17px;line-height:1.7}
+.w{max-width:640px;margin:0 auto;padding:16px 16px 56px}h1{font-size:20px;line-height:1.4}
+.card{background:#fffdf9;border:1px solid #e2dccf;border-radius:14px;padding:16px;margin:12px 0}.sub{color:#66727b;font-size:14px}
+button{font:inherit;display:block;width:100%;min-height:52px;border-radius:12px;border:2px solid #0e6b6b;background:#fff;color:#0e6b6b;font-weight:700;padding:10px;margin:10px 0;cursor:pointer;text-align:center}
+button.m{background:#0e6b6b;color:#fff}button.ok{border-color:#1d7a4b;color:#1d7a4b;background:#e5f3eb}button.ng{border-color:#b3382c;color:#b3382c;background:#fbe8e5}
+.q{font-size:19px;font-weight:700}.a{font-size:20px;font-weight:700;color:#0e6b6b}
+</style></head><body><div class="w"><h1>先生コメントの弱点 復習</h1><div id="app"></div></div>
+<script>
+const SETS=[{"name": "先生コメント（明治以外）", "pages": "地理・信長と秀吉・江戸", "items": [{"n": 139, "q": "夏に東北地方の太平洋側にふき、冷害をおこすことがある冷たい風は？", "a": "やませ", "p": "テキスト未確認"}, {"n": 140, "q": "冬に関東平野にふく、かわいた風は？", "a": "からっ風", "p": "テキスト未確認"}, {"n": 141, "q": "日本アルプスの3つの山脈を北から順に答えよう。", "a": "飛騨山脈→木曽山脈→赤石山脈", "p": "テキスト未確認"}, {"n": 142, "q": "米の収穫量の上位3道県を順に答えよう。", "a": "新潟県→北海道→秋田県", "p": "農林水産省（令和7年産）"}, {"n": 143, "q": "室町幕府をほろぼした人は？", "a": "織田信長", "p": "テキスト未確認"}, {"n": 144, "q": "織田信長が、安土の城下町で自由な商工業を認めた政策は？", "a": "楽市・楽座", "p": "テキスト未確認"}, {"n": 145, "q": "織田信長が鉄砲を使って武田軍を破った戦いは？", "a": "長篠の戦い", "p": "テキスト未確認"}, {"n": 146, "q": "豊臣秀吉が全国の田畑を調べた政策は？", "a": "太閤検地", "p": "テキスト未確認"}, {"n": 147, "q": "豊臣秀吉が農民などから武器を取り上げた政策は？", "a": "刀狩", "p": "テキスト未確認"}, {"n": 148, "q": "豊臣秀吉が全国統一をなしとげたのは何年？", "a": "1590年", "p": "テキスト未確認"}, {"n": 149, "q": "江戸幕府が武家諸法度を定めた目的は？", "a": "大名に決まりを守らせ、幕府にさからえないようにするため", "p": "テキスト未確認"}]}], KEY="sensei_comment_fukushu.html";
+let S=null;
+const app=document.getElementById("app");
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(x,f,c){const b=el("button",c,x);b.onclick=f;return b}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+const all=SETS.flatMap(s=>s.items), byN=n=>all.find(x=>x.n===n);
+function home(){
+  app.innerHTML="";
+  app.append(el("div","card","先にテキストを読むか、見ながらやろう。1周目は全問、2周目と3周目は前の周でまちがえた問題だけだよ。"));
+  const old=load();
+  if(old&&old.pool&&old.i<old.pool.length) app.append(btn("つづきから（"+old.name+" "+old.round+"周目）",()=>{S=old;show()},"m"));
+  SETS.forEach(s=>{app.append(btn(s.name+"（"+s.items.length+"問）",()=>start(s.name,s.items),"m"),el("div","sub",s.pages))});
+  if(SETS.length>1) app.append(btn("全部まとめて（"+all.length+"問）",()=>start("全部",all)));
+}
+function start(name,items){S={name,first:items.map(x=>x.n),pool:items.map(x=>x.n),i:0,round:1,miss:[]};save();show()}
+function show(){
+  app.innerHTML="";
+  const x=byN(S.pool[S.i]);
+  app.append(el("div","sub",S.name+"　"+S.round+"周目　"+(S.i+1)+" / "+S.pool.length));
+  const c=el("div","card");c.append(el("div","sub",x.n+"番"),el("div","q",x.q));app.append(c);
+  if(x.c){
+    const bs=x.c.map(o=>btn(o,()=>{
+      bs.forEach(b=>{b.disabled=true;if(b.textContent===x.a)b.className="ok"});
+      const good=o===x.a;if(!good)bs[x.c.indexOf(o)].className="ng";
+      app.append(el("div","card",(good?"○ 正解！":"× 正しくは「"+x.a+"」")+"　出典："+x.p),btn("次へ",()=>next(good),"m"));
+    }));
+    bs.forEach(b=>app.append(b));
+  }else{
+    const show=btn("答えを見る",()=>{
+      show.remove();
+      const a=el("div","card");a.append(el("div","a",x.a),el("div","sub","出典："+x.p));
+      app.append(a,btn("○ できた",()=>next(true),"ok"),btn("× まちがえた",()=>next(false),"ng"));
+    },"m");
+    app.append(show);
+  }
+  app.append(btn("はじめにもどる",home));
+}
+function next(good){if(!good)S.miss.push(S.pool[S.i]);S.i++;save();S.i<S.pool.length?show():result()}
+function result(){
+  app.innerHTML="";
+  const m=S.miss.slice();
+  const c=el("div","card");c.append(el("div","q",S.round+"周目おわり　まちがい "+m.length+"問"));app.append(c);
+  if(S.round<3&&m.length) app.append(btn((S.round+1)+"周目へ（"+m.length+"問）",()=>{S.round++;S.pool=m;S.i=0;S.miss=[];save();show()},"m"));
+  else{
+    const d=new Date();d.setDate(d.getDate()+7);
+    c.append(el("div",null,(m.length?"3周おつかれさま！まだ覚えていない番号："+m.join("、"):"全部できたね！")),el("div",null,"つぎにやる日："+(d.getMonth()+1)+"月"+d.getDate()+"日"));
+    if(m.length) app.append(btn("まちがえた問題だけもう一度",()=>start(S.name,m.map(byN)),"m"));
+  }
+  app.append(btn("全問を1からやり直す",()=>start(S.name,S.first.map(byN))),btn("はじめにもどる",home));
+}
+home();
+</script></body></html>
