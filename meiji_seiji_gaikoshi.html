@@ -6,6 +6,7 @@ body{margin:0;background:#f7f4ee;color:#25313a;font-family:"Hiragino Sans","Noto
 .card{background:#fffdf9;border:1px solid #e2dccf;border-radius:14px;padding:16px;margin:12px 0}.sub{color:#66727b;font-size:14px}
 button{font:inherit;display:block;width:100%;min-height:52px;border-radius:12px;border:2px solid #0e6b6b;background:#fff;color:#0e6b6b;font-weight:700;padding:10px;margin:10px 0;cursor:pointer;text-align:center}
 button.m{background:#0e6b6b;color:#fff}button.ok{border-color:#1d7a4b;color:#1d7a4b;background:#e5f3eb}button.ng{border-color:#b3382c;color:#b3382c;background:#fbe8e5}
+.cal{display:block;text-align:center;border:2px solid #0e6b6b;border-radius:12px;padding:12px;margin:10px 0;color:#0e6b6b;font-weight:700;text-decoration:none;background:#fff}
 .q{font-size:19px;font-weight:700}.a{font-size:20px;font-weight:700;color:#0e6b6b}
 </style></head><body><div class="w"><h1>近代の政治・外交史 〜明治〜</h1><div id="app"></div></div>
 <script>
@@ -17,12 +18,14 @@ function btn(x,f,c){const b=el("button",c,x);b.onclick=f;return b}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 const all=SETS.flatMap(s=>s.items), byN=n=>all.find(x=>x.n===n);
+function nextDays(){try{return JSON.parse(localStorage.getItem(KEY+"-next"))||{}}catch(e){return {}}}
 function home(){
   app.innerHTML="";
   app.append(el("div","card","先にテキストを読むか、見ながらやろう。1周目は全問、2周目と3周目は前の周でまちがえた問題だけだよ。"));
   const old=load();
   if(old&&old.pool&&old.i<old.pool.length) app.append(btn("つづきから（"+old.name+" "+old.round+"周目）",()=>{S=old;show()},"m"));
-  SETS.forEach(s=>{app.append(btn(s.name+"（"+s.items.length+"問）",()=>start(s.name,s.items),"m"),el("div","sub",s.pages))});
+  const nx=nextDays();
+  SETS.forEach(s=>{app.append(btn(s.name+"（"+s.items.length+"問）",()=>start(s.name,s.items),"m"),el("div","sub",s.pages+(nx[s.name]?"　／　つぎにやる日："+nx[s.name]:"")))});
   if(SETS.length>1) app.append(btn("全部まとめて（"+all.length+"問）",()=>start("全部",all)));
 }
 function start(name,items){S={name,first:items.map(x=>x.n),pool:items.map(x=>x.n),i:0,round:1,miss:[]};save();show()}
@@ -55,8 +58,20 @@ function result(){
   const c=el("div","card");c.append(el("div","q",S.round+"周目おわり　まちがい "+m.length+"問"));app.append(c);
   if(S.round<3&&m.length) app.append(btn((S.round+1)+"周目へ（"+m.length+"問）",()=>{S.round++;S.pool=m;S.i=0;S.miss=[];save();show()},"m"));
   else{
-    const d=new Date();d.setDate(d.getDate()+7);
-    c.append(el("div",null,(m.length?"3周おつかれさま！まだ覚えていない番号："+m.join("、"):"全部できたね！")),el("div",null,"つぎにやる日："+(d.getMonth()+1)+"月"+d.getDate()+"日"));
+    let d=new Date();d.setHours(0,0,0,0);const today=new Date(d);d.setDate(d.getDate()+3);
+    const last=new Date(2027,0,15);if(d>last&&today<=new Date(2027,0,16))d=last;
+    const label=(d.getMonth()+1)+"月"+d.getDate()+"日（"+"日月火水木金土"[d.getDay()]+"）";
+    if(today>=last&&today<=new Date(2027,0,16)){c.append(el("div",null,m.length?"まだ覚えていない番号："+m.join("、"):"全部できたね！"),el("div","a","仕上げの復習ができたね！"))}else{
+    const nx=nextDays();nx[S.name]=label;try{localStorage.setItem(KEY+"-next",JSON.stringify(nx))}catch(e){}
+    c.append(el("div",null,m.length?"3周おつかれさま！まだ覚えていない番号："+m.join("、"):"全部できたね！"),el("div","a","つぎにやる日："+label));
+    const g=el("a","cal","Googleカレンダーに追加");g.target="_blank";g.rel="noopener";
+    const day=x=>""+x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0");
+    const e2=new Date(d);e2.setDate(d.getDate()+1);
+    const title=document.title+"（"+S.name+"）の復習";
+    g.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+day(d)+"/"+day(e2);
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//quiz//JP","BEGIN:VEVENT","UID:"+Date.now()+"@quiz","DTSTAMP:"+day(new Date())+"T000000Z","DTSTART;VALUE=DATE:"+day(d),"DTEND;VALUE=DATE:"+day(e2),"SUMMARY:"+title,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const i=el("a","cal","iPhoneのカレンダーに追加");i.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);i.download="fukushu.ics";
+    app.append(i,g);}
     if(m.length) app.append(btn("まちがえた問題だけもう一度",()=>start(S.name,m.map(byN)),"m"));
   }
   app.append(btn("全問を1からやり直す",()=>start(S.name,S.first.map(byN))),btn("はじめにもどる",home));
