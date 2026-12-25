@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>浜学園 アタック・ザ・合格① 社会</title>
+<style>
+body{margin:0;background:#f7f4ee;color:#25313a;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;font-size:17px;line-height:1.7}
+.w{max-width:640px;margin:0 auto;padding:16px 16px 56px}h1{font-size:20px;line-height:1.4}
+.card{background:#fffdf9;border:1px solid #e2dccf;border-radius:14px;padding:16px;margin:12px 0}.sub{color:#66727b;font-size:14px}
+button{font:inherit;display:block;width:100%;min-height:52px;border-radius:12px;border:2px solid #0e6b6b;background:#fff;color:#0e6b6b;font-weight:700;padding:10px;margin:10px 0;cursor:pointer;text-align:center}
+button.m{background:#0e6b6b;color:#fff}button.ok{border-color:#1d7a4b;color:#1d7a4b;background:#e5f3eb}button.ng{border-color:#b3382c;color:#b3382c;background:#fbe8e5}
+.cal{display:block;text-align:center;border:2px solid #0e6b6b;border-radius:12px;padding:12px;margin:10px 0;color:#0e6b6b;font-weight:700;text-decoration:none;background:#fff}
+.q{font-size:19px;font-weight:700}.a{font-size:20px;font-weight:700;color:#0e6b6b}
+</style></head><body><div class="w"><h1>浜学園 アタック・ザ・合格① 社会</h1><div id="app"></div></div>
+<script>
+const SETS=[{"name": "大問1（語句を選ぶ）", "pages": "アタック・ザ・合格① 大問1", "items": [{"n": 1, "q": "元が攻めてきたときの鎌倉幕府の執権を選びなさい。", "c": ["ア 北条泰時", "イ 北条時宗", "ウ 北条時政", "エ 北条義時"], "a": "イ 北条時宗", "p": "大問1①", "ex": "元寇は1274年（文永の役）と1281年（弘安の役）。時政は初代執権、義時は2代、泰時は3代で御成敗式目（1232年）を定めた。"}, {"n": 2, "q": "前野良沢とともに『解体新書』の作成に関わった人物を選びなさい。", "c": ["ア 杉田玄白", "イ 伊能忠敬", "ウ 本居宣長", "エ 歌川広重"], "a": "ア 杉田玄白", "p": "大問1②", "ex": "伊能忠敬は日本地図、本居宣長は『古事記伝』（国学）、歌川広重は『東海道五十三次』。"}, {"n": 3, "q": "弥生時代の遺跡を選びなさい。", "c": ["ア 三内丸山遺跡", "イ 岩宿遺跡", "ウ 登呂遺跡", "エ 大森貝塚"], "a": "ウ 登呂遺跡", "p": "大問1③", "ex": "登呂遺跡は静岡県。三内丸山遺跡（青森県）と大森貝塚（東京都）は縄文時代、岩宿遺跡（群馬県）は旧石器時代。"}, {"n": 4, "q": "平氏一族が信仰した、現在世界文化遺産に登録されている神社を選びなさい。", "c": ["ア 出雲大社", "イ 厳島神社", "ウ 靖国神社", "エ 鶴岡八幡宮"], "a": "イ 厳島神社", "p": "大問1④", "ex": "厳島神社は広島県。鶴岡八幡宮は源氏が信仰した神社。"}, {"n": 5, "q": "6世紀に、日本に仏教を伝えた国を選びなさい。", "c": ["ア 高句麗", "イ 百済", "ウ 新羅", "エ 加羅"], "a": "イ 百済", "p": "大問1⑤", "ex": "百済の聖明王が仏像や経典を伝えた。"}, {"n": 6, "q": "平氏が貴族にかわって政権をにぎるきっかけとなった争いを選びなさい。", "c": ["ア 壇ノ浦の戦い", "イ 応仁の乱", "ウ 承久の乱", "エ 平治の乱"], "a": "エ 平治の乱", "p": "大問1⑥", "ex": "平治の乱（1159年）で平清盛が源義朝をやぶった。壇ノ浦の戦い（1185年）は平氏がほろんだ戦い。"}, {"n": 7, "q": "政権を朝廷に返した江戸幕府の最後の将軍を選びなさい。", "c": ["ア 徳川綱吉", "イ 徳川慶喜", "ウ 徳川家斉", "エ 徳川秀忠"], "a": "イ 徳川慶喜", "p": "大問1⑦", "ex": "15代将軍の徳川慶喜が、1867年に大政奉還を行った。"}, {"n": 8, "q": "平清盛が1167年に任命された役職を選びなさい。", "c": ["ア 執権", "イ 征夷大将軍", "ウ 太政大臣", "エ 関白"], "a": "ウ 太政大臣", "p": "大問1⑧", "ex": "平清盛は武士として初めて太政大臣になった。"}, {"n": 9, "q": "与謝野晶子が「君死にたまふことなかれ」を発表したときの戦争を選びなさい。", "c": ["ア 日清戦争", "イ 日露戦争", "ウ 第一次世界大戦", "エ 満州事変"], "a": "イ 日露戦争", "p": "大問1⑨", "ex": "日露戦争（1904年〜1905年）に出征した弟を思ってよんだ詩。"}, {"n": 10, "q": "5回も渡航に失敗し、視力を失いながらも来日した唐の僧を選びなさい。", "c": ["ア 法然", "イ 日蓮", "ウ 行基", "エ 鑑真"], "a": "エ 鑑真", "p": "大問1⑩", "ex": "鑑真は奈良に唐招提寺を建てた。法然は浄土宗、日蓮は日蓮宗（法華宗）を開いた。行基は大仏づくりに協力した。"}, {"n": 11, "q": "唐に渡った人物の中で、唐の役人として一生を終えた人物を選びなさい。", "c": ["ア 阿倍仲麻呂", "イ 犬上御田鍬", "ウ 吉備真備", "エ 高向玄理"], "a": "ア 阿倍仲麻呂", "p": "大問1⑪", "ex": "阿倍仲麻呂は遣唐使の船で唐に渡り、日本に帰れないまま唐で亡くなった。"}, {"n": 12, "q": "平安時代に藤原氏が極楽浄土をあらわそうとして建立した寺院を選びなさい。", "c": ["ア 法隆寺", "イ 東大寺", "ウ 唐招提寺", "エ 平等院"], "a": "エ 平等院", "p": "大問1⑫", "ex": "平等院鳳凰堂（京都府宇治市）は、藤原頼通が建てた。"}, {"n": 13, "q": "天智天皇の子と天智天皇の弟が天皇の地位をめぐり戦った争いを選びなさい。", "c": ["ア 承久の乱", "イ 応仁の乱", "ウ 島原の乱", "エ 壬申の乱"], "a": "エ 壬申の乱", "p": "大問1⑬", "ex": "壬申の乱（672年）。弟の大海人皇子が勝ち、天武天皇になった。"}, {"n": 14, "q": "鎌倉幕府における、将軍と御家人の主従関係を選びなさい。", "c": ["ア 荘園制度", "イ 封建制度", "ウ 氏姓制度", "エ 公地公民制"], "a": "イ 封建制度", "p": "大問1⑭", "ex": "将軍が土地を守ったり与えたりする「御恩」と、御家人が戦いなどではたらく「奉公」で結ばれた。"}, {"n": 15, "q": "平安時代に貴族の生活や周辺の風景を屏風やふすまに描いた絵を選びなさい。", "c": ["ア 大和絵", "イ 水墨画", "ウ 浮世絵", "エ 錦絵"], "a": "ア 大和絵", "p": "大問1⑮", "ex": "水墨画は墨の濃淡で描く絵。浮世絵は庶民の風俗を題材にした絵。錦絵は多色刷りの浮世絵。"}]}, {"name": "大問2（文を選ぶ）", "pages": "アタック・ザ・合格① 大問2", "items": [{"n": 16, "q": "浄土教の教えとして正しいものを1つ選びなさい。", "c": ["ア 阿弥陀仏を信じ、ひたすら念仏を唱えれば、死後、極楽に生まれ変わる。", "イ 座禅で自らを鍛えることで、釈迦の境地に近づける。", "ウ 法華経を信じ、題目を唱えることによって救われる。", "エ 山中での厳しい修行を通して、仏の悟りを得ることができる。"], "a": "ア 阿弥陀仏を信じ、ひたすら念仏を唱えれば、死後、極楽に生まれ変わる。", "p": "大問2①", "ex": "念仏＝浄土の教え、座禅＝禅宗、題目＝日蓮宗。"}, {"n": 17, "q": "太閤検地の説明として適切なものを1つ選びなさい。", "c": ["ア 豊臣秀吉が全国統一を成し遂げた年から行われた。", "イ 有力者の荘園には不輸の権・不入の権が引き続き認められた。", "ウ すべての農民に、口分田が生きている間のみ貸し与えられた。", "エ 全国のますやものさしを統一した。"], "a": "エ 全国のますやものさしを統一した。", "p": "大問2②", "ex": "検地は全国統一（1590年）の前から行われた。口分田は班田収授法の説明。"}, {"n": 18, "q": "大化の改新の説明として正しいものを1つ選びなさい。", "c": ["ア 天皇の位をめぐる争いに勝利した中大兄皇子が即位して天智天皇となった。", "イ 豪族の勢力争いに勝利した蘇我氏が政治権力をにぎった。", "ウ 政治権力をほしいままにしていた蘇我氏が退けられ、天皇中心とする政治が確立された。", "エ 藤原氏を政治の中心勢力として、華やかな宮廷生活が行われることとなった。"], "a": "ウ 政治権力をほしいままにしていた蘇我氏が退けられ、天皇中心とする政治が確立された。", "p": "大問2③", "ex": "645年、中大兄皇子と中臣鎌足が蘇我氏をたおして始まった。"}, {"n": 19, "q": "刀狩令の目的として最もふさわしいものを1つ選びなさい。", "c": ["ア 満20歳以上の男子をすべて兵隊にするために出された。", "イ 自分の土地と他人の土地をはっきりさせるために出された。", "ウ 武器を外国に売るために出された。", "エ 農民が反抗するのを防ぐために出された。"], "a": "エ 農民が反抗するのを防ぐために出された。", "p": "大問2④", "ex": "豊臣秀吉が1588年に出した。武士と農民の区別がはっきりした（兵農分離）。"}, {"n": 20, "q": "日明貿易で勘合が使われた理由として正しいものを1つ選びなさい。", "c": ["ア お金の代わりに勘合を使い、まとめて支払いをした。", "イ 嵐で遭難しないように、お守りとして勘合を貿易船に持たせた。", "ウ 貿易する品によって違う勘合を出して、制限を加えた。", "エ 倭寇と区別するために、正式な貿易船に勘合を持たせた。"], "a": "エ 倭寇と区別するために、正式な貿易船に勘合を持たせた。", "p": "大問2⑤", "ex": "足利義満が始めたので、勘合貿易ともいう。"}, {"n": 21, "q": "日米和親条約と日米修好通商条約について述べた文として正しいものを1つ選びなさい。", "c": ["ア 日米修好通商条約によって、長崎・神戸など5港での貿易を認めた。", "イ 日米修好通商条約によって、横浜と函館の2港を開いて開国に踏みきった。", "ウ 日米和親条約によって、長崎・神戸など5港での貿易を認めた。", "エ 日米和親条約によって、横浜と函館の2港を開いて開国に踏みきった。"], "a": "ア 日米修好通商条約によって、長崎・神戸など5港での貿易を認めた。", "p": "大問2⑥", "ex": "和親条約（1854年）は下田と函館の2港。修好通商条約（1858年）は函館・神奈川（横浜）・新潟・兵庫（神戸）・長崎の5港。"}, {"n": 22, "q": "源頼朝の行ったこととして正しいものを1つ選びなさい。", "c": ["ア 全国に守護と地頭を置き、各地の武士と主従関係を結んだ。", "イ 朝廷より太政大臣に任命され、娘を天皇に嫁がせた。", "ウ 中国と積極的に貿易を行うため、港を修理して整えた。", "エ 武士のための最初の法律である、御成敗式目を制定した。"], "a": "ア 全国に守護と地頭を置き、各地の武士と主従関係を結んだ。", "p": "大問2⑦", "ex": "太政大臣と港の修理は平清盛、御成敗式目は北条泰時。"}, {"n": 23, "q": "ノルマントン号事件について述べた文として正しいものを1つ選びなさい。", "c": ["ア イギリス船のノルマントン号が沈没したとき、日本人の乗客全員はおぼれて亡くなったが、イギリス人の船員は助かった。しかし、日本人による裁判で、イギリス人の船長は軽い罰を受けただけですまされた。", "イ イギリス船のノルマントン号が沈没したとき、イギリス人の乗客全員はおぼれて亡くなったが、日本人の船員は助かった。しかし、イギリス人による裁判で、イギリス人の船長は軽い罰を受けただけですまされた。", "ウ イギリス船のノルマントン号が沈没したとき、イギリス人の乗客全員はおぼれて亡くなったが、日本人の船員は助かった。しかし、日本人による裁判で、イギリス人の船長は軽い罰を受けただけですまされた。", "エ イギリス船のノルマントン号が沈没したとき、日本人の乗客全員はおぼれて亡くなったが、イギリス人の船員は助かった。しかし、イギリス人による裁判で、イギリス人の船長は軽い罰を受けただけですまされた。"], "a": "エ イギリス船のノルマントン号が沈没したとき、日本人の乗客全員はおぼれて亡くなったが、イギリス人の船員は助かった。しかし、イギリス人による裁判で、イギリス人の船長は軽い罰を受けただけですまされた。", "p": "大問2⑧", "ex": "1886年の事件。領事裁判権（治外法権）があったため、イギリス人が裁いた。"}, {"n": 24, "q": "聖徳太子が定めた憲法十七条の説明として正しいものを1つ選びなさい。", "c": ["ア 政治を行う役人の心がまえを定めた。", "イ 豪族がかってに城を建てたり大きな船をつくったりしてはいけないと定めた。", "ウ 選挙の制度やしくみについて定めた。", "エ 天皇は日本国の象徴であり、政治的な権力はにぎらないと定めた。"], "a": "ア 政治を行う役人の心がまえを定めた。", "p": "大問2⑨", "ex": "604年に定めた。城や大船の禁止は江戸幕府の武家諸法度、象徴は日本国憲法。"}, {"n": 25, "q": "藤原道長が行った政治について述べた文として正しいものを1つ選びなさい。", "c": ["ア 天皇中心の政治で、土地と農民は国のものであったが、娘を天皇（女帝）の位につけ、大臣としてその政治を助けていた。", "イ 娘が次々に天皇の后となり、娘の生んだ皇子を次の天皇の位につけて、その後見役として天皇にかわって政治の実権をにぎっていた。", "ウ 娘を武家に嫁がせ、貴族と武家の中間の立場で、貴族的な政治を行っていた。", "エ 先祖は天皇家につながっていたが、天皇とは別に幕府を開き、新しい武家政治を始めた。"], "a": "イ 娘が次々に天皇の后となり、娘の生んだ皇子を次の天皇の位につけて、その後見役として天皇にかわって政治の実権をにぎっていた。", "p": "大問2⑩", "ex": "このような政治を摂関政治という。"}]}], KEY="hama_attack_shakai1.html";
+let S=null;
+const app=document.getElementById("app");
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(x,f,c){const b=el("button",c,x);b.onclick=f;return b}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+const all=SETS.flatMap(s=>s.items), byN=n=>all.find(x=>x.n===n);
+function nextDays(){try{return JSON.parse(localStorage.getItem(KEY+"-next"))||{}}catch(e){return {}}}
+function home(){
+  app.innerHTML="";
+  app.append(el("div","card","1周目は全問、2周目からは前の周でまちがえた問題だけ。まちがいが0になるまでやろう。"));
+  const old=load();
+  if(old&&old.pool&&old.i<old.pool.length) app.append(btn("つづきから（"+old.name+" "+old.round+"周目）",()=>{S=old;show()},"m"));
+  const nx=nextDays();
+  SETS.forEach(s=>{app.append(btn(s.name+"（"+s.items.length+"問）",()=>start(s.name,s.items),"m"),el("div","sub",s.pages+(nx[s.name]?"　／　つぎにやる日："+nx[s.name]:"")))});
+  if(SETS.length>1) app.append(btn("全部まとめて（"+all.length+"問）",()=>start("全部",all)));
+}
+function start(name,items){S={name,first:items.map(x=>x.n),pool:items.map(x=>x.n),i:0,round:1,miss:[]};save();show()}
+function show(){
+  app.innerHTML="";
+  const x=byN(S.pool[S.i]);
+  app.append(el("div","sub",S.name+"　"+S.round+"周目　"+(S.i+1)+" / "+S.pool.length));
+  const c=el("div","card");c.append(el("div","sub",x.p),el("div","q",x.q));app.append(c);
+  if(x.c){
+    const bs=x.c.map(o=>btn(o,()=>{
+      bs.forEach(b=>{b.disabled=true;if(b.textContent===x.a)b.className="ok"});
+      const good=o===x.a;if(!good)bs[x.c.indexOf(o)].className="ng";
+      app.append(el("div","card",(good?"○ 正解！":"× 正しくは「"+x.a+"」")+"　"+x.p),el("div","card",x.ex),btn("次へ",()=>next(good),"m"));
+    }));
+    bs.forEach(b=>app.append(b));
+  }else{
+    const show=btn("答えを見る",()=>{
+      show.remove();
+      const a=el("div","card");a.append(el("div","a",x.a),el("div","sub","出典："+x.p));
+      app.append(a,btn("○ できた",()=>next(true),"ok"),btn("× まちがえた",()=>next(false),"ng"));
+    },"m");
+    app.append(show);
+  }
+  app.append(btn("はじめにもどる",home));
+}
+function next(good){if(!good)S.miss.push(S.pool[S.i]);S.i++;save();S.i<S.pool.length?show():result()}
+function result(){
+  app.innerHTML="";
+  const m=S.miss.slice();
+  const c=el("div","card");c.append(el("div","q",S.round+"周目おわり　まちがい "+m.length+"問"));app.append(c);
+  if(m.length) app.append(btn((S.round+1)+"周目へ（"+m.length+"問）",()=>{S.round++;S.pool=m;S.i=0;S.miss=[];save();show()},"m"));
+  else{
+    let d=new Date();d.setHours(0,0,0,0);const today=new Date(d);d.setDate(d.getDate()+3);
+    const last=new Date(2027,0,15);if(d>last&&today<=new Date(2027,0,16))d=last;
+    const label=(d.getMonth()+1)+"月"+d.getDate()+"日（"+"日月火水木金土"[d.getDay()]+"）";
+    if(today>=last&&today<=new Date(2027,0,16)){c.append(el("div",null,m.length?"まだ覚えていない番号："+m.join("、"):"全部できたね！"),el("div","a","仕上げの復習ができたね！"))}else{
+    const nx=nextDays();nx[S.name]=label;try{localStorage.setItem(KEY+"-next",JSON.stringify(nx))}catch(e){}
+    c.append(el("div",null,"全部できたね！"),el("div","a","つぎにやる日："+label));
+    const g=el("a","cal","Googleカレンダーに追加");g.target="_blank";g.rel="noopener";
+    const day=x=>""+x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0");
+    const e2=new Date(d);e2.setDate(d.getDate()+1);
+    const title=document.title+"（"+S.name+"）の復習";
+    g.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+day(d)+"/"+day(e2);
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//quiz//JP","BEGIN:VEVENT","UID:"+Date.now()+"@quiz","DTSTAMP:"+day(new Date())+"T000000Z","DTSTART;VALUE=DATE:"+day(d),"DTEND;VALUE=DATE:"+day(e2),"SUMMARY:"+title,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const i=el("a","cal","iPhoneのカレンダーに追加");i.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);i.download="fukushu.ics";
+    app.append(i,g);}
+    if(m.length) app.append(btn("まちがえた問題だけもう一度",()=>start(S.name,m.map(byN)),"m"));
+  }
+  app.append(btn("全問を1からやり直す",()=>start(S.name,S.first.map(byN))),btn("はじめにもどる",home));
+}
+home();
+</script></body></html>
