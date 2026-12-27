@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人口の一問一答 2026</title>
+<meta name="claude:search" content="日本と世界の人口についての一問一答クイズです。2026年時点の数字に直し、直した問題には出典リンクが付きます。まちがえた問題だけをくり返せます。">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2a26;--sub:#5d6b66;--line:#d8ded9;--ac:#1f7a5c;--ng:#b8483a;--ai:#fdf0c8;--aiink:#6b4e00}
+@media(prefers-color-scheme:dark){:root{--bg:#141a18;--card:#1e2623;--ink:#e9efec;--sub:#a3b0ab;--line:#35403c;--ac:#4cb58f;--ng:#e5826f;--ai:#463a12;--aiink:#ffe28a}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans",sans-serif;line-height:1.7}
+main{max-width:600px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:0 0 4px}p{margin:8px 0}
+.sub{color:var(--sub);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px}
+.q{font-size:1.15rem;font-weight:600}
+.ans{font-size:1.4rem;font-weight:700;color:var(--ac)}
+.ai{display:inline-block;background:var(--ai);color:var(--aiink);border-radius:6px;padding:0 8px;font-size:.8rem;font-weight:700}
+button,.btn{display:block;box-sizing:border-box;width:100%;margin-top:10px;padding:13px;font-size:1.05rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:center;text-decoration:none;cursor:pointer}
+.main{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:700}
+.row{display:flex;gap:10px}.ng{color:var(--ng)}a{color:var(--ac)}
+</style>
+</head>
+<body>
+<main>
+<h1>人口の一問一答 2026</h1>
+<p class="sub">テキスト p.152 の復習（全24問）。先にテキストを読んでから始めよう。</p>
+<div id="app" class="card">よみこみ中…</div>
+</main>
+<script>
+const S={
+af:["JILPT データブック2026（国連推計）","https://www.jil.go.jp/kokunai/statistics/databook/2026/02/d2026_2G-1.pdf"],
+un50:["社人研 表1-12（1950年の世界人口）","https://www.ipss.go.jp/syoushika/tohkei/Data/Popular2026/T01-12.files/sheet001.htm"],
+w26:["GlobalStatsX（2026年の世界人口）","https://www.globalstatsx.com/demography/world/population"],
+rank:["国連推計をまとめた国別順位（2026年）","https://hmts.jp/data/world-population"],
+fr:["入管庁の発表を伝える記事（2026年6月末）","https://jpjj.jp/articles/foreign-residents-june-2026/"],
+pop:["総務省統計局 人口推計（2026年12月）","https://www.stat.go.jp/data/jinsui/new.html"],
+jk:["総務省 住民基本台帳（2026年1月1日）","https://www.soumu.go.jp/main_content/001083785.pdf"],
+ks:["総務省統計局 2025年国勢調査（速報）","https://www.stat.go.jp/data/kokusei/2025/kekka/pdf/outline.pdf"],
+ks2:["総務省統計局 2025年国勢調査（基本集計）","https://www.stat.go.jp/data/kokusei/2025/kekka/pdf/outline_01.pdf"]};
+const Q=[
+["(1)","世界の人口は、1950年から2026年までに約何倍にふえましたか。","約3.3倍","約83億人 ÷ 約24.9億人",["un50","w26"]],
+["(2)","これから人口が特に大きくふえると予測されている地域は？","アフリカ","テキストの答えは「アジア［アフリカ］」。国連推計では2050年までの増加の約6割がアフリカです。",["af"]],
+["(3)①","2026年、人口が世界一の国は？","インド","約14億8000万人",["rank"]],
+["(3)②","2026年の人口が世界2位で、以前は1位だった国は？","中国（中華人民共和国）","約14億1000万人。テキスト（2018年）とは①②の順が入れかわっています。",["rank"]],
+["(3)③","「人種のサラダボウル」といわれる、2026年の人口が世界3位の国は？","アメリカ合衆国","約3億5000万人",["rank"]],
+["(4)","日本でくらす外国人のうち、いちばん多いのはどこの国の人ですか（2026年6月末）。","中国","約94万人",["fr"]],
+["(5)","2026年の日本の人口は、およそ何人ですか。","1億2200万人","2026年12月の概算は1億2239万人",["pop"],["1億2200万人","2億2000万人","3億4600万人"]],
+["(6)","2020年代の日本の人口は、どう変化していますか。","減少傾向にある","前年より53万人減（2026年12月）",["pop"],["増加を続けている","減少傾向にある","増減をくり返している"]],
+["(7)","2026年の日本の人口密度に近いのはどれですか。","320人/km²","1億2239万人 ÷ 約37.8万km² ＝ 約324人（AIが計算）",["pop"],["32人/km²","320人/km²","880人/km²"]],
+["(8)","関東南部から九州北部へ帯のようにのびる、人口と工業が集まる地域の名は？","太平洋ベルト",""],
+["(9)","三大都市圏の中心は、東京・大阪ともう1つはどこですか。","名古屋",""],
+["(10)","日本の総人口のうち、三大都市圏の人口はおよそ何%ですか。","47%","テキストの答えです。同じ数え方の2026年の数字は確認できていません。都府県全体を合計すると53.31%（2026年1月）になります。",["jk"],["27%","47%","67%"]],
+["(11)","人口が多い都道府県を、1位から3位まで答えよう（2025年）。","東京都 → 神奈川県 → 大阪府","2026年時点で最新の国勢調査は2025年のもの",["ks"]],
+["(12)","人口が少ない都道府県を、少ないほうから3つ答えよう（2025年）。","鳥取県 → 島根県 → 高知県","約52万人・約63万人・約64万人",["ks2"]],
+["(13)","政令指定都市で人口が多い3市を、1位から答えよう（2025年）。","横浜市 → 大阪市 → 名古屋市","約375万人・約281万人・約235万人",["ks2"]],
+["(14)","人口が大都市に集まりすぎた状態を何といいますか。","過密（かみつ）",""],
+["(15)","人口がへって、地域のくらしを保つのがむずかしくなることを何といいますか。","過疎（かそ）",""],
+["(16)","農業・林業・漁業は、第何次産業ですか。","第一次産業",""],
+["(17)","日本で働く人がいちばん多いのは、第何次産業ですか。","第三次産業",""],
+["(18)","1人の女性が一生に産む子どもの数の平均を表す値の名は？","合計特殊出生率",""],
+["(19)","年齢ごと・男女ごとの人口の割合を表したグラフの名は？","人口ピラミッド",""],
+["(20)","生まれる子どもの割合が下がり、子どもがへることを何といいますか。","少子化",""],
+["(21)","15〜64歳の人口を何といいますか。","生産年齢人口",""],
+["(22)","65歳以上の割合が21%をこえた社会を何といいますか。","超高齢社会",""]];
+const T={"(1)":"3倍","(2)":"アジア［アフリカ］","(3)①":"中国","(3)②":"インド","(5)":"1億2700万人","(7)":"340人/km²"};
+const K="jinko2026",app=document.getElementById("app");
+let s=null;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const all=()=>Q.map((_,i)=>i);
+function start(list){s={round:1,list,pos:0,wrong:[],first:null,done:null};save();draw()}
+function el(tag,text,cls,parent=app){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e}
+function btn(text,fn,cls,parent){const b=el("button",text,cls,parent);b.onclick=fn;return b}
+function next(ok){if(!ok)s.wrong.push(s.list[s.pos]);s.pos++;
+ if(s.pos>=s.list.length){if(s.round===1)s.first=s.wrong.slice();
+  if(s.wrong.length){s.round++;s.list=s.wrong;s.wrong=[];s.pos=0}else s.done=Date.now()}
+ save();draw()}
+function reveal(i,picked){const [no,,a,note,src]=Q[i];app.querySelectorAll("button").forEach(b=>b.remove());
+ if(picked!==undefined)el("p",picked===a?"○ 正解！":"× ざんねん",picked===a?"":"ng");
+ el("p",a,"ans");
+ if(src){el("span",no==="(10)"?"AI補足":"AI回答","ai");if(note)el("p",note,"sub");
+  src.forEach(k=>{const p=el("p","出典：","sub");const l=el("a",S[k][0],"",p);l.href=S[k][1];l.target="_blank";l.rel="noopener"})}
+ else if(note)el("p",note,"sub");
+ if(T[no])el("p","テキストの答え（解答より）："+T[no],"q");
+ if(picked!==undefined)btn("つぎへ",()=>next(picked===a),"main");
+ else{const r=el("div","","row");btn("○ できた",()=>next(true),"main",r);btn("× できなかった",()=>next(false),"",r)}}
+function draw(){app.textContent="";
+ if(!s){el("p","1周目は全問。2周目からは、まちがえた問題だけ。まちがい0でおわり。");btn("はじめる",()=>start(all()),"main");return}
+ if(s.done){const d=new Date(s.done);d.setDate(d.getDate()+3);
+  const f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0");
+  const e=new Date(d);e.setDate(e.getDate()+1);
+  el("p","ぜんぶできた！","ans");el("p","つぎにやる日："+(d.getMonth()+1)+"月"+d.getDate()+"日","q");
+  const l=el("a","カレンダーに追加（Google）","btn");l.target="_blank";l.rel="noopener";
+  l.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("人口の一問一答（p.152）")+"&dates="+f(d)+"/"+f(e);
+  if(s.first&&s.first.length)btn("まちがえた問題だけ（"+s.first.length+"問）",()=>start(s.first.slice()),"main");
+  btn("全問",()=>start(all()));return}
+ const i=s.list[s.pos],[no,q,,,src,ch]=Q[i];
+ el("p",s.round+"周目　"+(s.pos+1)+" / "+s.list.length+"　問題"+no,"sub");
+ if(src)el("span",no==="(10)"?"AI補足あり":"AI回答（2026年版に直した問題）","ai");
+ el("p",q,"q");
+ if(ch)ch.forEach(c=>btn(c,()=>reveal(i,c)));else btn("答えを見る",()=>reveal(i),"main");
+ let armed=false;const r=btn("最初から全問やり直す",()=>{if(armed)start(all());else{armed=true;r.textContent="もう一度押すと最初にもどります"}},"sub")}
+draw();
+</script>
+</body>
+</html>
