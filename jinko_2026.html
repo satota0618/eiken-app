@@ -24,7 +24,7 @@ button,.btn{display:block;box-sizing:border-box;width:100%;margin-top:10px;paddi
 <body>
 <main>
 <h1>人口の一問一答 2026</h1>
-<p class="sub">テキスト p.152 の復習（全24問）。答えはテキストのとおりで、下に最新データが出ます。。先にテキストを読んでから始めよう。</p>
+<p class="sub">全24問。答えはテキストのとおりで、下に最新データが出ます。。先にテキストを読んでから始めよう。</p>
 <div id="app" class="card">よみこみ中…</div>
 </main>
 <script>
@@ -88,7 +88,7 @@ function draw(){app.textContent="";
   const e=new Date(d);e.setDate(e.getDate()+1);
   el("p","ぜんぶできた！","ans");el("p","つぎにやる日："+(d.getMonth()+1)+"月"+d.getDate()+"日","q");
   const l=el("a","カレンダーに追加（Google）","btn");l.target="_blank";l.rel="noopener";
-  l.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("人口の一問一答（p.152）")+"&dates="+f(d)+"/"+f(e);
+  l.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("人口の一問一答")+"&dates="+f(d)+"/"+f(e);
   if(s.first&&s.first.length)btn("まちがえた問題だけ（"+s.first.length+"問）",()=>start(s.first.slice()),"main");
   btn("全問",()=>start(all()));return}
  const i=s.list[s.pos],[no,q,,,src,ch]=Q[i];
